@@ -223,3 +223,71 @@ change div to end
 
 
 ```
+
+CHANGE COLOR TO GREY
+bet2\core\resources\views\templates\basic\partials\bet_slip.blade.php
+```
+div class="betslip">
+    <div class="betslip__head" style="background: #808080">
+        <h6 class="m-0 text-white"> <i class="fa-thin fa-clipboard-list-check"></i> @lang('Bet Slip')</h6>
+    </div>
+
+    <div class="list-group bet-type" >
+        <button class="bet-type__btn active bet-tab-single betTypeBtn" style="background: #808080" data-type="{{ Status::SINGLE_BET }}" type="button">@lang('Single Bet')</button>
+        <button class="bet-type__btn bet-tab-multi betTypeBtn" style="background: #808080" data-type="{{ Status::MULTI_BET }}" type="button">@lang('Multi Bet')</button>
+    </div>
+
+```
+
+core\resources\views\templates\basic\layouts\bet.blade.php
+```
+@extends($activeTemplate . 'layouts.app')
+@section('content')
+    <header class="header-primary" style="background: #808080">
+        <div class="container-fluid">
+            @include($activeTemplate . 'partials.header')
+        </div>
+    </header>
+    <main class="home-page">
+        @include($activeTemplate . 'partials.category')
+        <div class="sports-body">
+            <div class="container-fluid">
+                <div class="row g-3">
+                    @yield('bet')
+
+                    {{-- Footer Start --}}
+                    <div class="col-12">
+                        <div class="footer footer--light">
+                            @include($activeTemplate . 'partials.footer_top')
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="footer-bottom">
+                            <div class="container-fluid">
+                                @include($activeTemplate . 'partials.footer_bottom')
+                            </div>
+                        </div>
+                    </div>
+                    {{-- Footer End --}}
+
+                </div>
+            </div>
+        </div>
+        @include($activeTemplate . 'partials.bet_slip')
+        @include($activeTemplate . 'partials.mobile_menu')
+    </main>
+@endsection
+
+bet2\core\resources\views\templates\basic\partials\header.blade.php
+
+```
+     <div class="header-fluid-custom-parent" style="background: #808080">
+
+        <div class="logo">
+            <a href="{{ route('home') }}">
+                <img class="img-fluid" src="{{ getImage(getFilePath('logoIcon') . '/logo.png') }}" alt="@lang('logo')">
+            </a>
+        </div>
+```
+```
