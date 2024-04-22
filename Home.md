@@ -1,3 +1,7 @@
+Go to core>resources>views>ttemplates>basic>markets.blade.php
+
+change div to end
+
 ```
   <div class="odd-list__body">
                     <div class="odd-list__body-content">
