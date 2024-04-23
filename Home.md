@@ -392,9 +392,7 @@ $optionsId = collect(session()->get('bets'))
         </div>
     </div>
 </div>
-
-                    </div>
-                  
+               </div   
                     @endif
                     @empty
                     <div class="empty-message mt-3">
