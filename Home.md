@@ -290,4 +290,123 @@ bet2\core\resources\views\templates\basic\partials\header.blade.php
             </a>
         </div>
 ```
+bet2\core\resources\views\templates\basic\markets.blade.php
+##Added button yes and no
+##Replace the whole blade file with this code
+```
+
+<!-- Include the necessary scripts -->
+<!-- <script src="https://js.pusher.com/7.0/pusher.min.js"></script> -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/laravel-echo@1.11.2/dist/echo.iife.js"></script> -->
+<!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
+<!-- <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script> -->
+
+
+@extends($activeTemplate . 'layouts.bet')
+@section('bet')
+@php
+$optionsId = collect(session()->get('bets'))
+->pluck('option_id')
+->toArray();
+@endphp
+<div id="market"></div>
+<div class="odd-list pt-0">
+    <div class="row gx-0 pd-lg-15 gx-lg-3 gy-3">
+        <div class="col-12">
+            <div class="odd-list__head">
+                <div class="odd-list__team">
+                    <div class="odd-list__team-name">{{ __($game->teamOne->name) }}</div>
+                    <div class="odd-list__team-img">
+                        <img class="odd-list__team-img-is" src="{{ $game->teamOne->teamImage() }}" alt="image" />
+                    </div>
+                </div>
+
+                <div class="odd-list__team-divide">@lang('VS')</div>
+
+                <div class="odd-list__team justify-content-end">
+                    <div class="odd-list__team-img">
+                        <img class="odd-list__team-img-is" src="{{ $game->teamTwo->teamImage() }}" alt="image" />
+                    </div>
+                    <div class="odd-list__team-name">{{ __($game->teamTwo->name) }}</div>
+                </div>
+            </div>
+        @if ($game->scorea || $game->scoreb)
+            <div class="accordion-collapse collapse show">
+                <div class="accordion-body">
+                    <ul class="list list--row odd-list__options">
+                        <li>
+                            <button class="odd-list__option oddBtn" data-option_id="">
+                                <b>{{$game->teamOne->name}}</b> {{$game->scorea}}
+                            </button>
+                        </li>
+                        <li>
+                            <button class="odd-list__option oddBtn" data-option_id="">
+                                <b>{{$game->teamTwo->name}}</b> {{$game->scoreb}}
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+            @endif
+            <div class="odd-list__body">
+                <div class="odd-list__body-content">
+                    <div class="odd-list__title">@lang('Markets')</div>
+                    <div style="display: flex; justify-content: center;">
+                        <button style="background-color: #72BBEF; color: white; padding: 1px 3px; border: none; border-radius: 5px; margin-left: 55%;  flex-grow: 0;">Yes</button>
+                        <button style="background-color: #FAA9BA; color: white; padding: 1px 3px; border: none; border-radius: 5px; flex-grow: 0;margin-left: 20%; ">No</button>
+                    </div>
+                    
+                    
+                    @forelse ($game->questions as $question)
+                    @if (!$question->locked)
+                    <div class="accordion accordion--odd">
+                        <div @if ($question->locked) class="locked" @endif style="flex: 1;">
+    <div style="display: flex; flex-wrap: nowrap; margin-top: 10px;width: 110%; ">
+        <button type="button" data-bs-toggle="collapse" data-bs-target="#question-{{ $question->id }}" aria-expanded="true" style="width: 50%;background-color: #FFFFFF;border-radius:10px;margin-bottom:10px;"> <!-- Adjusted width to 50% -->
+            {{ __($question->title) }}
+        </button>
+        <div id="question-{{ $question->id }}" class="accordion-collapse collapse show" style="width: 40%; margin-left:1%;"> <!-- Adjusted width to 50% -->
+            <ul class="list list--row odd-list__options" style="display: flex; flex-wrap: nowrap;">
+                @forelse ($question->options as $index => $option)
+                    @if ($index < 2) <!-- Check if the index is less than 2 -->
+                        <li style="width:950px; margin-right: 10px; margin-bottom: 10px;"> <!-- Adjusted width to 25% -->
+                            <button class="odd-list__option oddBtn @if (in_array($option->id, $optionsId)) active @endif @if ($option->locked) locked @endif" data-option_id="{{ $option->id }}">
+                                <span class="odd-list_option-text">{{ __($option->name) }}</span>
+                                <span class="odd-list__option-ratio">{{ rateData($option->odds) }}</span>
+                            </button>
+                        </li>
+                    @endif
+                @empty
+                @endforelse
+            </ul>
+        </div>
+    </div>
+</div>
+
+                    </div>
+                  
+                  
+                  
+                  
+                  
+
+                  
+                  
+                    @endif
+                    @empty
+                    <div class="empty-message mt-3">
+                        <img class="img-fluid" src="{{ asset($activeTemplateTrue . '/images/empty_message.png') }}" alt="@lang('image')">
+                        <p>@lang('No markets available for now')</p>
+                    </div>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+<!-- @push('meta')
+    <meta http-equiv="refresh" content="30">
+@endpush -->
 ```
