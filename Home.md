@@ -409,4 +409,5 @@ $optionsId = collect(session()->get('bets'))
 <!-- @push('meta')
     <meta http-equiv="refresh" content="30">
 @endpush -->
+
 ```
