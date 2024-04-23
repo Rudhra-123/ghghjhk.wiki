@@ -291,12 +291,12 @@ bet2\core\resources\views\templates\basic\partials\header.blade.php
         </div>
 ```
 
+```
 
 bet2\core\resources\views\templates\basic\markets.blade.php
 ##Added button yes and no
 ##Replace the whole blade file with this code
 
-```
 
 <!-- Include the necessary scripts -->
 <!-- <script src="https://js.pusher.com/7.0/pusher.min.js"></script> -->
