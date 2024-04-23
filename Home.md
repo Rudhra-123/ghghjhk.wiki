@@ -352,9 +352,11 @@ $optionsId = collect(session()->get('bets'))
             <div class="odd-list__body">
                 <div class="odd-list__body-content">
                     <div class="odd-list__title">@lang('Markets')</div>
+
+                    {{-- {{ADDED BUTTON YES NO}} --}}
                     <div style="display: flex; justify-content: center;">
-                        <button style="background-color: #72BBEF; color: white; padding: 1px 3px; border: none; border-radius: 5px; margin-left: 55%;  flex-grow: 0;">Yes</button>
-                        <button style="background-color: #FAA9BA; color: white; padding: 1px 3px; border: none; border-radius: 5px; flex-grow: 0;margin-left: 20%; ">No</button>
+                        <button style="color: black; padding: 1px 3px; border: none; border-radius: 5px; margin-left: 55%;  flex-grow: 0;">Yes</button>
+                        <button style=" color: black; padding: 1px 3px; border: none; border-radius: 5px; flex-grow: 0;margin-left: 20%; ">No</button>
                     </div>
                     
                     
@@ -368,10 +370,15 @@ $optionsId = collect(session()->get('bets'))
         </button>
         <div id="question-{{ $question->id }}" class="accordion-collapse collapse show" style="width: 40%; margin-left:1%;"> <!-- Adjusted width to 50% -->
             <ul class="list list--row odd-list__options" style="display: flex; flex-wrap: nowrap;">
+                @php $i = 0; @endphp
                 @forelse ($question->options as $index => $option)
+                @php
+                $optionColor = ($i % 2 == 0) ? '#72BBEF' : '#FAA9BA';
+                $i++;
+                 @endphp
                     @if ($index < 2) <!-- Check if the index is less than 2 -->
                         <li style="width:950px; margin-right: 10px; margin-bottom: 10px;"> <!-- Adjusted width to 25% -->
-                            <button class="odd-list__option oddBtn @if (in_array($option->id, $optionsId)) active @endif @if ($option->locked) locked @endif" data-option_id="{{ $option->id }}">
+                            <button class="odd-list__option oddBtn @if (in_array($option->id, $optionsId)) active @endif @if ($option->locked) locked @endif" data-option_id="{{ $option->id }}" style="background-color: {{ $optionColor }};">
                                 <span class="odd-list_option-text">{{ __($option->name) }}</span>
                                 <span class="odd-list__option-ratio">{{ rateData($option->odds) }}</span>
                             </button>
